@@ -58,7 +58,7 @@
         </button>
       </nav>
 
-      <!-- 右侧功能按钮（含多语言切换，默认日本語） -->
+      <!-- 右侧功能按钮（默认日本語） -->
       <div class="flex flex-wrap items-center gap-2">
         <select id="uiLangSelect" onchange="changeUiLanguage(this.value)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 outline-none cursor-pointer transition">
           <option value="ja" selected>🌐 日本語</option>
@@ -136,7 +136,7 @@
     </div>
 
     <!-- 核心打字卡片 -->
-    <div id="practiceCard" class="relative bg-gradient-to-b from-slate-900 to-slate-900/80 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-2xl flex flex-col items-center justify-center min-h-[410px] transition-all">
+    <div id="practiceCard" class="relative bg-gradient-to-b from-slate-900 to-slate-900/80 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-2xl flex flex-col items-center justify-center min-h-[390px] transition-all">
       <div class="w-full flex items-center justify-between mb-4">
         <div class="flex items-center gap-2">
           <span id="cardLevelBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">N5</span>
@@ -163,39 +163,31 @@
         </div>
 
         <div id="meaningDisplay" class="text-lg sm:text-2xl font-bold text-amber-300 mb-2 px-4">
-          学生 / Student
+          学生
         </div>
 
         <div id="subHintDisplay" class="text-xs sm:text-sm text-slate-400 mb-3">
           Romaji: gakusei
         </div>
 
-        <!-- 双例句展示区（语法模式自动展示例句1 + 例句2） -->
-        <div id="exampleBox" class="max-w-xl mx-auto mt-2 bg-slate-800/40 border border-slate-700/50 rounded-xl px-4 py-3 text-left space-y-2.5">
-          <!-- 例句 1 -->
+        <!-- 仅在语法模式显示的双例句区 -->
+        <div id="exampleBox" class="hidden max-w-xl mx-auto mt-3 bg-slate-800/40 border border-slate-700/50 rounded-xl px-4 py-3 text-left space-y-2.5">
           <div class="flex items-start justify-between gap-3">
             <div>
               <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 mb-1">例文 1</span>
-              <p id="exampleJpText" class="jp-font text-sm sm:text-base text-slate-200 font-medium">
-                私は大学の学生です。
-              </p>
-              <p id="exampleCnText" class="text-xs sm:text-sm text-slate-400 mt-0.5">
-                我是大学生。
-              </p>
+              <p id="exampleJpText" class="jp-font text-sm sm:text-base text-slate-200 font-medium"></p>
+              <p id="exampleTransText" class="text-xs sm:text-sm text-slate-400 mt-0.5"></p>
             </div>
             <button id="speakEx1Btn" onclick="speakExample(1)" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-700/70 hover:bg-slate-600 text-xs text-slate-200 transition">
               🔊 例文1
             </button>
           </div>
 
-          <!-- 例句 2（有第二条例句时自动显示） -->
-          <div id="example2Row" class="hidden pt-2.5 border-t border-slate-700/50 flex items-start justify-between gap-3">
+          <div id="example2Row" class="pt-2.5 border-t border-slate-700/50 flex items-start justify-between gap-3">
             <div>
               <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 mb-1">例文 2</span>
-              <p id="example2JpText" class="jp-font text-sm sm:text-base text-slate-200 font-medium">
-              </p>
-              <p id="example2CnText" class="text-xs sm:text-sm text-slate-400 mt-0.5">
-              </p>
+              <p id="example2JpText" class="jp-font text-sm sm:text-base text-slate-200 font-medium"></p>
+              <p id="example2TransText" class="text-xs sm:text-sm text-slate-400 mt-0.5"></p>
             </div>
             <button id="speakEx2Btn" onclick="speakExample(2)" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-700/70 hover:bg-slate-600 text-xs text-slate-200 transition">
               🔊 例文2
@@ -278,15 +270,15 @@
           </button>
         </div>
         <p class="text-slate-400 leading-relaxed">
-          リポジトリ内の <code class="text-indigo-300">grammar.json</code>（N5–N1 双例文文法データ）およびオンラインJLPT語彙API（7,000語以上）と自動同期し、ローカルにキャッシュします。
+          リポジトリ内の <code class="text-indigo-300">grammar.json</code>（N5–N1 双例文文法データ）およびオンラインJLPT語彙API（7,000語以上）と自動同期します。
         </p>
       </div>
 
       <div class="space-y-2">
         <label class="block text-xs font-semibold text-slate-300">
-          カスタム単語・文法一括追加（1行1項目：<code class="text-amber-300">表記 | ひらがな | 意味 | 例文1 | 例文1訳 | 例文2 | 例文2訳</code>）
+          カスタム一括追加（1行1項目：<code class="text-amber-300">表記 | ひらがな | 意味 | 例文1 | 例文1訳 | 例文2 | 例文2訳</code>）
         </label>
-        <textarea id="customBatchInput" rows="4" placeholder="～をきっかけに | をきっかけに | 以…为契机 | 日本留学をきっかけにプログラミングを始めました。 | 以日本留学为契机开始了编程。" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 outline-none focus:border-indigo-500"></textarea>
+        <textarea id="customBatchInput" rows="4" placeholder="～をきっかけに | をきっかけに | 以…为契机 / Triggered by... | 日本留学をきっかけにプログラミングを始めました。 | 以日本留学为契机开始了编程。" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 outline-none focus:border-indigo-500"></textarea>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <select id="customLevelSelect" class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
@@ -473,6 +465,94 @@
 
     let currentUiLang = localStorage.getItem('kanatype_ui_lang') || 'ja';
 
+    // ==================== 2. 按所选语言自动显示对应语言注释（释义 + 语法例句翻译） ====================
+    const transCache = JSON.parse(localStorage.getItem('kanatype_trans_cache_v2') || '{}');
+    const LANG_CODE_MAP = { zh: 'zh-CN', ko: 'ko', vi: 'vi', ja: 'ja', en: 'en' };
+
+    async function fetchTranslation(text, fromLang, toLang) {
+      if (!text || fromLang === toLang) return text;
+      const cacheKey = `${fromLang}_${toLang}::${text}`;
+      if (transCache[cacheKey]) return transCache[cacheKey];
+      try {
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${fromLang}|${toLang}`;
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          const translated = data?.responseData?.translatedText;
+          if (translated && translated.toLowerCase() !== text.toLowerCase()) {
+            transCache[cacheKey] = translated;
+            try { localStorage.setItem('kanatype_trans_cache_v2', JSON.stringify(transCache)); } catch (e) {}
+            return translated;
+          }
+        }
+      } catch (e) {}
+      return text;
+    }
+
+    async function renderLocalizedAnnotations(item) {
+      const meaningEl = document.getElementById('meaningDisplay');
+      if (!meaningEl || !item) return;
+
+      const raw = item.meaning || '';
+      const parts = raw.split('/').map(s => s.trim());
+      const cnPart = parts[0] || '';
+      const enPart = parts[1] || parts[0] || '';
+
+      // 1. 释义多语言处理
+      if (currentUiLang === 'en') {
+        meaningEl.textContent = enPart;
+      } else if (currentUiLang === 'zh') {
+        if (/[\u4e00-\u9fa5]/.test(cnPart) && parts.length > 1) {
+          meaningEl.textContent = cnPart;
+        } else {
+          meaningEl.textContent = enPart;
+          const zhText = await fetchTranslation(enPart, 'en', 'zh-CN');
+          if (currentBatch[currentIndex] === item) meaningEl.textContent = zhText;
+        }
+      } else if (currentUiLang === 'ja') {
+        if (item.meaningJa) {
+          meaningEl.textContent = item.meaningJa;
+        } else {
+          meaningEl.textContent = enPart;
+          const jaText = await fetchTranslation(enPart, 'en', 'ja');
+          if (currentBatch[currentIndex] === item) meaningEl.textContent = jaText;
+        }
+      } else if (currentUiLang === 'ko' || currentUiLang === 'vi') {
+        const target = LANG_CODE_MAP[currentUiLang];
+        meaningEl.textContent = enPart;
+        const locText = await fetchTranslation(enPart, 'en', target);
+        if (currentBatch[currentIndex] === item) meaningEl.textContent = locText;
+      }
+
+      // 2. 仅语法模式：例句翻译也按对应语言显示
+      if (item.type === 'grammar') {
+        const ex1TransEl = document.getElementById('exampleTransText');
+        const ex2TransEl = document.getElementById('example2TransText');
+
+        if (currentUiLang === 'zh') {
+          ex1TransEl.textContent = item.ex1Cn || '';
+          ex2TransEl.textContent = item.ex2Cn || '';
+        } else if (currentUiLang === 'ja') {
+          ex1TransEl.textContent = '';
+          ex2TransEl.textContent = '';
+        } else {
+          const target = LANG_CODE_MAP[currentUiLang];
+          ex1TransEl.textContent = item.ex1Cn || '';
+          ex2TransEl.textContent = item.ex2Cn || '';
+          if (item.ex1) {
+            fetchTranslation(item.ex1, 'ja', target).then(res => {
+              if (currentBatch[currentIndex] === item) ex1TransEl.textContent = res;
+            });
+          }
+          if (item.ex2) {
+            fetchTranslation(item.ex2, 'ja', target).then(res => {
+              if (currentBatch[currentIndex] === item) ex2TransEl.textContent = res;
+            });
+          }
+        }
+      }
+    }
+
     function changeUiLanguage(lang) {
       currentUiLang = UI_I18N[lang] ? lang : 'ja';
       localStorage.setItem('kanatype_ui_lang', currentUiLang);
@@ -515,38 +595,22 @@
       if (allEntries.length > 0) {
         document.getElementById('netStatusText').textContent = t.synced(allEntries.length);
       }
+      if (currentBatch.length > 0) {
+        renderLocalizedAnnotations(currentBatch[currentIndex]);
+      }
       updatePoolTitle();
     }
 
-    // ==================== 2. 内置双例句核心语法库 + 高频单词库 ====================
+    // ==================== 3. 内置兜底语法库（与外部 grammar.json 自动合并去重） ====================
     const BUILTIN_GRAMMAR = [
       { level: "N5", type: "grammar", common: true, word: "～ながら", kana: "ながら", pos: "N5文法・同時動作", meaning: "一边…一边… / While doing...", ex1: "音楽を聞きながら日本語を勉強します。", ex1Cn: "一边听音乐一边学习日语。", ex2: "コーヒーを飲みながら新聞を読みます。", ex2Cn: "一边喝咖啡一边看报纸。" },
-      { level: "N5", type: "grammar", common: true, word: "～てください", kana: "てください", pos: "N5文法・依頼", meaning: "请… / Please do...", ex1: "ここに名前と住所を書いてください。", ex1Cn: "请在这里写上姓名和住址。", ex2: "少し寒いですから、窓を閉めてください。", ex2Cn: "有点冷，请把窗户关上。" },
-      { level: "N5", type: "grammar", common: true, word: "～てもいいです", kana: "てもいいです", pos: "N5文法・許可", meaning: "可以… / May I...", ex1: "この部屋で写真を撮ってもいいですか。", ex1Cn: "可以在这个房间里拍照吗？", ex2: "辞書を使ってもいいですから、安心してください。", ex2Cn: "可以使用词典，请放心。" },
-      { level: "N5", type: "grammar", common: true, word: "～てはいけません", kana: "てはいけません", pos: "N5文法・禁止", meaning: "不可以… / Must not...", ex1: "美術館の中で絵に触ってはいけません。", ex1Cn: "在美术馆里不可以触摸画作。", ex2: "試験の時は携帯電話を見てはいけません。", ex2Cn: "考试的时候不可以看手机。" },
-      { level: "N5", type: "grammar", common: true, word: "～ことがあります", kana: "ことがあります", pos: "N5文法・経験", meaning: "曾经…过 / Have experienced...", ex1: "私は富士山に登ったことがあります。", ex1Cn: "我曾经登过富士山。", ex2: "日本の納豆を食べたことがありますか。", ex2Cn: "你曾经吃过日本的纳豆吗？" },
       { level: "N4", type: "grammar", common: true, word: "～ようになります", kana: "ようになります", pos: "N4文法・能力変化", meaning: "变得能够… / Come to be able to...", ex1: "毎日練習して、ブラインドタッチができるようになりました。", ex1Cn: "每天练习，变得能够盲打了。", ex2: "最近、日本のニュースが聞き取れるようになりました。", ex2Cn: "最近变得能听懂日本新闻了。" },
-      { level: "N4", type: "grammar", common: true, word: "～ようにします", kana: "ようにします", pos: "N4文法・努力習慣", meaning: "尽量做到… / Try to make sure to...", ex1: "健康のために毎日野菜を食べるようにしています。", ex1Cn: "为了健康每天尽量吃蔬菜。", ex2: "遅刻しないように早起きするようにします。", ex2Cn: "为了不迟到我会尽量早起。" },
-      { level: "N4", type: "grammar", common: true, word: "～ておきます", kana: "ておきます", pos: "N4文法・事前準備", meaning: "事先… / Do in advance...", ex1: "面接の前に会社のホームページを見ておきます。", ex1Cn: "面试前事先看一下公司的主页。", ex2: "会議が始まる前に資料をコピーしておきました。", ex2Cn: "会议开始前事先把资料复印好了。" },
-      { level: "N4", type: "grammar", common: true, word: "～てみます", kana: "てみます", pos: "N4文法・試行", meaning: "试着… / Try doing...", ex1: "自分で作ったサイトを実際に使ってみました。", ex1Cn: "试着实际使用了一下自己做的网站。", ex2: "わからないことがあれば、まず自分で調べてみます。", ex2Cn: "如果有不懂的地方，首先试着自己查一查。" },
       { level: "N3", type: "grammar", common: true, word: "～をきっかけに", kana: "をきっかけに", pos: "N3文法・契機", meaning: "以…为契机 / Triggered by...", ex1: "日本留学をきっかけにプログラミングを始めました。", ex1Cn: "以日本留学为契机开始了编程。", ex2: "資格試験をきっかけに毎日勉強する習慣がつきました。", ex2Cn: "以资格考试为契机养成了每天学习的习惯。" },
-      { level: "N3", type: "grammar", common: true, word: "～おかげで", kana: "おかげで", pos: "N3文法・感謝", meaning: "托…的福 / Thanks to...", ex1: "チームメンバーの協力のおかげでプロジェクトが成功しました。", ex1Cn: "托团队成员合作的福，项目成功了。", ex2: "先輩が丁寧に教えてくれたおかげで理解できました。", ex2Cn: "多亏了前辈耐心地教导我才理解了。" },
-      { level: "N3", type: "grammar", common: true, word: "～を中心に", kana: "をちゅうしんに", pos: "N3文法・中心", meaning: "以…为中心 / Centered around...", ex1: "このサイトはJLPTの重要語彙を中心に構成されています。", ex1Cn: "这个网站是以JLPT重要词汇为中心构建的。", ex2: "東京を中心に新しいITサービスが広がっています。", ex2Cn: "以东京为中心，新的IT服务正在普及。" },
       { level: "N2", type: "grammar", common: true, word: "～にこたえて", kana: "にこたえて", pos: "N2文法・応答", meaning: "响应… / 不负…期望 / In response to...", ex1: "ユーザーの要望にこたえて多言語機能を追加しました。", ex1Cn: "响应用户需求追加了多语言功能。", ex2: "両親の期待にこたえるために一生懸命頑張ります。", ex2Cn: "为了不负父母的期望而拼命努力。" },
-      { level: "N2", type: "grammar", common: true, word: "～をもとに", kana: "をもとに", pos: "N2文法・素材根拠", meaning: "以…为基础 / Based on...", ex1: "実際の学習データをもとに復習機能を設計しました。", ex1Cn: "以实际学习数据为基础设计了复习功能。", ex2: "実話をもとに作られた映画はとても感動的でした。", ex2Cn: "根据真实故事改编的电影非常感人。" },
       { level: "N1", type: "grammar", common: true, word: "～を踏まえて", kana: "をふまえて", pos: "N1文法・前提", meaning: "基于… / 考虑到… / Based on...", ex1: "前回の反省を踏まえて新しい改善案を作成しました。", ex1Cn: "基于上次的反思制定了新的改进方案。", ex2: "現場の意見を踏まえた上で最終的な仕様を決定します。", ex2Cn: "在充分考虑现场意见的基础上决定最终规格。" }
     ];
 
-    const BUILTIN_COMMON_WORDS = [
-      { level: "N5", type: "word", common: true, word: "学生", kana: "がくせい", pos: "名詞", meaning: "学生 / Student", ex1: "私は専門学校の学生です。", ex1Cn: "我是专门学校的学生。", ex2: "毎日電車で学校へ通っています。", ex2Cn: "每天坐电车去学校。" },
-      { level: "N5", type: "word", common: true, word: "勉強", kana: "べんきょう", pos: "名詞・する動詞", meaning: "学习 / Study", ex1: "毎日日本語とプログラミングを勉強します。", ex1Cn: "每天学习日语和编程。", ex2: "図書館は静かで勉強しやすいです。", ex2Cn: "图书馆很安静，容易学习。" },
-      { level: "N4", type: "word", common: true, word: "技術", kana: "ぎじゅつ", pos: "名詞", meaning: "技术 / Technology", ex1: "新しいIT技術を身につけたいです。", ex1Cn: "想掌握新的IT技术。", ex2: "日本の技術はとても進んでいます。", ex2Cn: "日本的技术非常先进。" },
-      { level: "N3", type: "word", common: true, word: "開発", kana: "かいはつ", pos: "名詞・する動詞", meaning: "开发 / Development", ex1: "留学生向けの学習アプリを開発しました。", ex1Cn: "开发了面向留学生的学习应用。", ex2: "チームで協力してシステムを開発します。", ex2Cn: "团队合作开发系统。" },
-      { level: "N2", type: "word", common: true, word: "改善", kana: "かいぜん", pos: "名詞・する動詞", meaning: "改善 / Improvement", ex1: "使いやすさを追求して画面を改善しました。", ex1Cn: "追求易用性，改善了界面。", ex2: "問題点を見つけてすぐに改善します。", ex2Cn: "发现问题点并立即改善。" },
-      { level: "N1", type: "word", common: true, word: "実装", kana: "じっそう", pos: "名詞・する動詞", meaning: "实现（功能/代码） / Implementation", ex1: "多言語切り替え機能をフロントエンドに実装しました。", ex1Cn: "在前端实现了多语言切换功能。", ex2: "設計書通りに機能を実装していきます。", ex2Cn: "按照设计书实现功能。" }
-    ];
-
-    // ==================== 3. 假名 -> 罗马音映射表 ====================
+    // ==================== 4. 假名 -> 罗马音映射表 ====================
     const KANA_ROMAJI_MAP = {
       'あ':['a'],'い':['i'],'う':['u'],'え':['e'],'お':['o'],
       'か':['ka'],'き':['ki'],'く':['ku'],'け':['ke'],'こ':['ko'],
@@ -611,7 +675,7 @@
       return tokens;
     }
 
-    // ==================== 4. 全局状态与云端 + 本地 grammar.json 同步 ====================
+    // ==================== 5. 全局状态与云端 + grammar.json 同步 ====================
     let allEntries = [];
     let currentLevel = 'N5';
     let currentMode = 'word';
@@ -635,14 +699,13 @@
 
     async function syncOnlineData(force = false) {
       const statusEl = document.getElementById('netStatusText');
-      const wordCacheKey = 'kanatype_cloud_words_v2';
-      const grammarCacheKey = 'kanatype_cloud_grammar_v3';
+      const wordCacheKey = 'kanatype_cloud_words_v3';
+      const grammarCacheKey = 'kanatype_cloud_grammar_v4';
 
       let cloudWords = !force ? JSON.parse(localStorage.getItem(wordCacheKey) || 'null') : null;
       let cloudGrammars = !force ? JSON.parse(localStorage.getItem(grammarCacheKey) || 'null') : null;
 
       try {
-        // 1. 优先读取同仓库独立的 ./grammar.json（前后端数据分离架构，100% 稳定加载）
         if (!cloudGrammars) {
           const fetchedG = [];
           try {
@@ -659,7 +722,7 @@
                     common: typeof g.common === 'boolean' ? g.common : (idx % 2 === 0),
                     word: g.word,
                     kana: g.kana,
-                    pos: g.pos || `${lv}文法・JSON拡張`,
+                    pos: g.pos || `${lv}文法`,
                     meaning: g.meaning || '',
                     ex1: g.ex1 || `${g.word.replace(/～/g, '')}を使った例文です。`,
                     ex1Cn: g.ex1Cn || '',
@@ -677,7 +740,6 @@
           }
         }
 
-        // 2. 拉取在线 JLPT N5-N1 全量词汇库
         if (!cloudWords) {
           const resp = await fetch('https://jlpt-vocab-api.vercel.app/api/words/all');
           if (resp.ok) {
@@ -694,11 +756,7 @@
                     word: w.word || w.furigana,
                     kana: w.furigana,
                     pos: `${lv} 語彙`,
-                    meaning: w.meaning || '',
-                    ex1: `「${w.word || w.furigana}」を実際の会話で使ってみましょう。`,
-                    ex1Cn: `试着在实际会话中使用「${w.word || w.furigana}」吧。`,
-                    ex2: '',
-                    ex2Cn: ''
+                    meaning: w.meaning || ''
                   };
                 });
               try { localStorage.setItem(wordCacheKey, JSON.stringify(cloudWords)); } catch (e) {}
@@ -714,7 +772,6 @@
       [
         ...(cloudGrammars || []),
         ...BUILTIN_GRAMMAR,
-        ...BUILTIN_COMMON_WORDS,
         ...customSaved,
         ...(cloudWords || [])
       ].forEach(item => {
@@ -733,13 +790,13 @@
     }
 
     function forceResyncCloud() {
-      localStorage.removeItem('kanatype_cloud_words_v2');
-      localStorage.removeItem('kanatype_cloud_grammar_v3');
+      localStorage.removeItem('kanatype_cloud_words_v3');
+      localStorage.removeItem('kanatype_cloud_grammar_v4');
       syncOnlineData(true);
       closeModal('cloudModal');
     }
 
-    // ==================== 5. 题库筛选与打字核心逻辑 ====================
+    // ==================== 6. 题库筛选与打字核心逻辑 ====================
     function getFilteredPool() {
       return allEntries.filter(item => {
         const uid = `${item.type}_${item.level}_${item.word}`;
@@ -768,6 +825,7 @@
         document.getElementById('mainDisplay').textContent = 'データなし / No Data';
         document.getElementById('kanaDisplay').innerHTML = '';
         document.getElementById('meaningDisplay').textContent = '別のレベルまたはモードを選択してください';
+        document.getElementById('exampleBox').classList.add('hidden');
         document.getElementById('batchProgressLabel').textContent = '0 / 0';
         return;
       }
@@ -791,22 +849,27 @@
       document.getElementById('cardLevelBadge').textContent = item.level;
       document.getElementById('cardPosBadge').textContent = item.pos || (item.type === 'grammar' ? '文法' : '語彙');
       document.getElementById('mainDisplay').textContent = item.word;
-      document.getElementById('meaningDisplay').textContent = item.meaning;
 
       const sampleRomaji = currentTokens.map(tk => tk.options[0]).join('');
       document.getElementById('subHintDisplay').textContent = isBlindMode ? 'Romaji: ***' : `Romaji: ${sampleRomaji}`;
 
-      document.getElementById('exampleJpText').textContent = item.ex1 || '';
-      document.getElementById('exampleCnText').textContent = item.ex1Cn || '';
-
-      const ex2Row = document.getElementById('example2Row');
-      if (item.ex2) {
-        ex2Row.classList.remove('hidden');
-        document.getElementById('example2JpText').textContent = item.ex2;
-        document.getElementById('example2CnText').textContent = item.ex2Cn || '';
+      // 只有语法模式才显示例句区，单词模式完全隐藏例句区
+      const exBox = document.getElementById('exampleBox');
+      if (item.type === 'grammar') {
+        exBox.classList.remove('hidden');
+        document.getElementById('exampleJpText').textContent = item.ex1 || '';
+        const ex2Row = document.getElementById('example2Row');
+        if (item.ex2) {
+          ex2Row.classList.remove('hidden');
+          document.getElementById('example2JpText').textContent = item.ex2;
+        } else {
+          ex2Row.classList.add('hidden');
+        }
       } else {
-        ex2Row.classList.add('hidden');
+        exBox.classList.add('hidden');
       }
+
+      renderLocalizedAnnotations(item);
 
       document.getElementById('batchProgressLabel').textContent = `${currentIndex + 1} / ${currentBatch.length}`;
       const pct = Math.round(((currentIndex + 1) / currentBatch.length) * 100);
@@ -897,7 +960,7 @@
       loadCurrentItem();
     }
 
-    // ==================== 6. 语音朗读与控制交互 ====================
+    // ==================== 7. 语音朗读与控制交互 ====================
     function speakText(text) {
       if (!text || !('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
@@ -937,7 +1000,7 @@
       document.getElementById('soundIcon').textContent = isSoundOn ? '🔊' : '🔇';
     }
 
-    // ==================== 7. 词库浏览器与自定义导入 ====================
+    // ==================== 8. 词库浏览器与自定义导入 ====================
     function switchMainView(view) {
       document.getElementById('view-practice').classList.toggle('hidden', view !== 'practice');
       document.getElementById('view-browse').classList.toggle('hidden', view !== 'browse');
@@ -982,7 +1045,7 @@
             <button onclick="speakText('${item.kana.replace(/'/g, '')}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300">🔊</button>
           </div>
           <div class="text-xs font-semibold text-amber-300 ${maskMeaning ? 'blur-sm select-none' : ''}">${item.meaning}</div>
-          ${item.ex1 ? `<div class="text-[11px] text-slate-400 border-t border-slate-800 pt-2">
+          ${item.type === 'grammar' && item.ex1 ? `<div class="text-[11px] text-slate-400 border-t border-slate-800 pt-2">
             <p class="jp-font text-slate-300">1. ${item.ex1}</p>
             <p>${item.ex1Cn || ''}</p>
             ${item.ex2 ? `<p class="jp-font text-slate-300 mt-1">2. ${item.ex2}</p><p>${item.ex2Cn || ''}</p>` : ''}
@@ -1023,10 +1086,10 @@
             kana: parts[1],
             pos: isGrammar ? `${lv}文法・カスタム` : `${lv}語彙・カスタム`,
             meaning: parts[2],
-            ex1: parts[3] || '',
-            ex1Cn: parts[4] || '',
-            ex2: parts[5] || '',
-            ex2Cn: parts[6] || ''
+            ex1: isGrammar ? (parts[3] || '') : '',
+            ex1Cn: isGrammar ? (parts[4] || '') : '',
+            ex2: isGrammar ? (parts[5] || '') : '',
+            ex2Cn: isGrammar ? (parts[6] || '') : ''
           });
         }
       });
@@ -1037,7 +1100,7 @@
       syncOnlineData(false);
     }
 
-    // ==================== 8. 事件绑定与初始化 ====================
+    // ==================== 9. 事件绑定与初始化 ====================
     document.querySelectorAll('.level-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.level-btn').forEach(b => {
