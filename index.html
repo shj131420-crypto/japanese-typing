@@ -35,7 +35,6 @@
   <!-- 顶部导航栏 -->
   <header class="border-b border-slate-800/80 bg-slate-900/80 backdrop-blur-md sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Logo -->
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/20 jp-font text-lg">
           あ
@@ -48,7 +47,6 @@
         </div>
       </div>
 
-      <!-- 主导航 -->
       <nav class="flex bg-slate-800/90 p-1 rounded-xl border border-slate-700/60">
         <button onclick="switchMainView('practice')" id="nav-practice" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition-all bg-indigo-600 text-white shadow">
           ⌨️ タイピング練習
@@ -58,7 +56,6 @@
         </button>
       </nav>
 
-      <!-- 右侧功能按钮（默认日本語） -->
       <div class="flex flex-wrap items-center gap-2">
         <select id="uiLangSelect" onchange="changeUiLanguage(this.value)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 outline-none cursor-pointer transition">
           <option value="ja" selected>🌐 日本語</option>
@@ -80,10 +77,8 @@
       </div>
     </div>
 
-    <!-- 二级控制栏：等级与模式 -->
     <div class="border-t border-slate-800/60 bg-slate-900/50">
       <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-        <!-- N5-N1 等级按钮 -->
         <div class="flex bg-slate-800/80 p-1 rounded-xl border border-slate-700/50" id="levelSelector">
           <button data-level="N5" class="level-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-indigo-600 text-white shadow">N5</button>
           <button data-level="N4" class="level-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-slate-200">N4</button>
@@ -92,7 +87,6 @@
           <button data-level="N1" class="level-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-slate-200">N1</button>
         </div>
 
-        <!-- 5大模式切换 -->
         <div class="flex flex-wrap bg-slate-800/80 p-1 rounded-xl border border-slate-700/50 gap-1" id="modeSelector">
           <button data-mode="word" class="mode-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-slate-700 text-white shadow">単語モード</button>
           <button data-mode="common_word" class="mode-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-slate-200">頻出単語</button>
@@ -103,7 +97,6 @@
           </button>
         </div>
 
-        <!-- 语速控制 -->
         <div class="flex items-center gap-2 text-xs text-slate-400">
           <span id="rateLabelText">速度:</span>
           <select id="speechRateSelect" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200 outline-none">
@@ -141,6 +134,7 @@
         <div class="flex items-center gap-2">
           <span id="cardLevelBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">N5</span>
           <span id="cardPosBadge" class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">名詞</span>
+          <span id="cardCommonBadge" class="hidden px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">★ 高頻</span>
         </div>
         <button id="speakMainBtn" onclick="speakCurrentItem()" class="px-3 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs text-slate-300 flex items-center gap-1.5 border border-slate-700/60 transition">
           🔊 発音 (Tab)
@@ -264,13 +258,13 @@
 
       <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 space-y-2">
         <div class="flex items-center justify-between">
-          <span class="font-semibold text-emerald-400">JSON前后端分離・クラウド辞書同期</span>
+          <span class="font-semibold text-emerald-400">分割モジュールJSON・クラウド同期</span>
           <button onclick="forceResyncCloud()" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition">
             再同期 (Resync)
           </button>
         </div>
         <p class="text-slate-400 leading-relaxed">
-          リポジトリ内の <code class="text-indigo-300">grammar.json</code>（N5–N1 双例文文法データ）およびオンラインJLPT語彙API（7,000語以上）と自動同期します。
+          <code class="text-indigo-300">grammar.json</code> および <code class="text-indigo-300">grammar_n5.json ～ grammar_n1.json</code> の全レベル文法データとオンラインJLPT語彙API（7,000語以上）を自動結合します。
         </p>
       </div>
 
@@ -465,7 +459,7 @@
 
     let currentUiLang = localStorage.getItem('kanatype_ui_lang') || 'ja';
 
-    // ==================== 2. 按所选语言自动显示对应语言注释（释义 + 语法例句翻译） ====================
+    // ==================== 2. 按所选语言自动显示对应语言注释 ====================
     const transCache = JSON.parse(localStorage.getItem('kanatype_trans_cache_v2') || '{}');
     const LANG_CODE_MAP = { zh: 'zh-CN', ko: 'ko', vi: 'vi', ja: 'ja', en: 'en' };
 
@@ -498,7 +492,6 @@
       const cnPart = parts[0] || '';
       const enPart = parts[1] || parts[0] || '';
 
-      // 1. 释义多语言处理
       if (currentUiLang === 'en') {
         meaningEl.textContent = enPart;
       } else if (currentUiLang === 'zh') {
@@ -524,7 +517,6 @@
         if (currentBatch[currentIndex] === item) meaningEl.textContent = locText;
       }
 
-      // 2. 仅语法模式：例句翻译也按对应语言显示
       if (item.type === 'grammar') {
         const ex1TransEl = document.getElementById('exampleTransText');
         const ex2TransEl = document.getElementById('example2TransText');
@@ -601,7 +593,7 @@
       updatePoolTitle();
     }
 
-    // ==================== 3. 内置兜底语法库（与外部 grammar.json 自动合并去重） ====================
+    // ==================== 3. 内置兜底语法库 ====================
     const BUILTIN_GRAMMAR = [
       { level: "N5", type: "grammar", common: true, word: "～ながら", kana: "ながら", pos: "N5文法・同時動作", meaning: "一边…一边… / While doing...", ex1: "音楽を聞きながら日本語を勉強します。", ex1Cn: "一边听音乐一边学习日语。", ex2: "コーヒーを飲みながら新聞を読みます。", ex2Cn: "一边喝咖啡一边看报纸。" },
       { level: "N4", type: "grammar", common: true, word: "～ようになります", kana: "ようになります", pos: "N4文法・能力変化", meaning: "变得能够… / Come to be able to...", ex1: "毎日練習して、ブラインドタッチができるようになりました。", ex1Cn: "每天练习，变得能够盲打了。", ex2: "最近、日本のニュースが聞き取れるようになりました。", ex2Cn: "最近变得能听懂日本新闻了。" },
@@ -675,7 +667,7 @@
       return tokens;
     }
 
-    // ==================== 5. 全局状态与云端 + grammar.json 同步 ====================
+    // ==================== 5. 全局状态与分等级全量语法同步 ====================
     let allEntries = [];
     let currentLevel = 'N5';
     let currentMode = 'word';
@@ -700,7 +692,7 @@
     async function syncOnlineData(force = false) {
       const statusEl = document.getElementById('netStatusText');
       const wordCacheKey = 'kanatype_cloud_words_v3';
-      const grammarCacheKey = 'kanatype_cloud_grammar_v4';
+      const grammarCacheKey = 'kanatype_cloud_grammar_v5';
 
       let cloudWords = !force ? JSON.parse(localStorage.getItem(wordCacheKey) || 'null') : null;
       let cloudGrammars = !force ? JSON.parse(localStorage.getItem(grammarCacheKey) || 'null') : null;
@@ -708,31 +700,42 @@
       try {
         if (!cloudGrammars) {
           const fetchedG = [];
-          try {
-            const localRepoResp = await fetch('./grammar.json?v=' + Date.now());
-            if (localRepoResp.ok) {
-              const arr = await localRepoResp.json();
-              if (Array.isArray(arr)) {
-                arr.forEach((g, idx) => {
-                  const lv = String(g.level || 'N3').toUpperCase();
-                  if (!['N1','N2','N3','N4','N5'].includes(lv) || !g.word || !g.kana) return;
-                  fetchedG.push({
-                    level: lv,
-                    type: 'grammar',
-                    common: typeof g.common === 'boolean' ? g.common : (idx % 2 === 0),
-                    word: g.word,
-                    kana: g.kana,
-                    pos: g.pos || `${lv}文法`,
-                    meaning: g.meaning || '',
-                    ex1: g.ex1 || `${g.word.replace(/～/g, '')}を使った例文です。`,
-                    ex1Cn: g.ex1Cn || '',
-                    ex2: g.ex2 || `会話や試験で「${g.word}」をよく使います。`,
-                    ex2Cn: g.ex2Cn || '在会话和考试中经常使用该句型。'
+          const grammarFiles = [
+            './grammar.json',
+            './grammar_n5.json',
+            './grammar_n4.json',
+            './grammar_n3.json',
+            './grammar_n2.json',
+            './grammar_n1.json'
+          ];
+
+          await Promise.all(grammarFiles.map(async (fileUrl) => {
+            try {
+              const resp = await fetch(`${fileUrl}?v=${Date.now()}`);
+              if (resp.ok) {
+                const arr = await resp.json();
+                if (Array.isArray(arr)) {
+                  arr.forEach((g, idx) => {
+                    const lv = String(g.level || 'N3').toUpperCase();
+                    if (!['N1','N2','N3','N4','N5'].includes(lv) || !g.word || !g.kana) return;
+                    fetchedG.push({
+                      level: lv,
+                      type: 'grammar',
+                      common: typeof g.common === 'boolean' ? g.common : (idx % 2 === 0),
+                      word: g.word,
+                      kana: g.kana,
+                      pos: g.pos || `${lv}文法`,
+                      meaning: g.meaning || '',
+                      ex1: g.ex1 || `${g.word.replace(/～/g, '')}を使った例文です。`,
+                      ex1Cn: g.ex1Cn || '',
+                      ex2: g.ex2 || `会話や試験で「${g.word}」をよく使います。`,
+                      ex2Cn: g.ex2Cn || '在会话和考试中经常使用该句型。'
+                    });
                   });
-                });
+                }
               }
-            }
-          } catch (e) {}
+            } catch (e) {}
+          }));
 
           if (fetchedG.length > 0) {
             cloudGrammars = fetchedG;
@@ -791,7 +794,7 @@
 
     function forceResyncCloud() {
       localStorage.removeItem('kanatype_cloud_words_v3');
-      localStorage.removeItem('kanatype_cloud_grammar_v4');
+      localStorage.removeItem('kanatype_cloud_grammar_v5');
       syncOnlineData(true);
       closeModal('cloudModal');
     }
@@ -848,12 +851,12 @@
 
       document.getElementById('cardLevelBadge').textContent = item.level;
       document.getElementById('cardPosBadge').textContent = item.pos || (item.type === 'grammar' ? '文法' : '語彙');
+      document.getElementById('cardCommonBadge').classList.toggle('hidden', !item.common);
       document.getElementById('mainDisplay').textContent = item.word;
 
       const sampleRomaji = currentTokens.map(tk => tk.options[0]).join('');
       document.getElementById('subHintDisplay').textContent = isBlindMode ? 'Romaji: ***' : `Romaji: ${sampleRomaji}`;
 
-      // 只有语法模式才显示例句区，单词模式完全隐藏例句区
       const exBox = document.getElementById('exampleBox');
       if (item.type === 'grammar') {
         exBox.classList.remove('hidden');
@@ -1038,6 +1041,7 @@
               <div class="flex items-center gap-2">
                 <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300">${item.level}</span>
                 <span class="text-[11px] text-slate-400">${item.pos || ''}</span>
+                ${item.common ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300">★ 高頻</span>' : ''}
               </div>
               <div class="jp-font text-lg font-bold text-white mt-1">${item.word}</div>
               <div class="jp-font text-xs text-indigo-300 ${maskKana ? 'blur-sm select-none' : ''}">${item.kana}</div>
